@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Vondeberi — Contact us</title>
+<meta name="description" content="Contact Vondeberi — patients, pharmacies and doctors. Report a product concern.">
+</head>
+<body data-page="contact">
+<!--@hdr -->
+<!--@chrome-->
+
+<main id="main">
+  <section class="phero phero--lilac">
+    <div class="phero__grid">
+      <div class="phero__title">
+        <div class="phero__crumb mono"><a href="index.html">Home</a><span>/</span><span>Contact</span></div>
+        <h1 class="display" data-split>Let's <span class="serif t-berry">talk.</span></h1>
+      </div>
+      <div class="phero__aside">
+        <p class="lead" data-reveal>Patients, pharmacies and doctors — tell us who you are and we'll route your message to the right team.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="grid-12" style="align-items:start">
+        <div style="grid-column:1/span 4" class="stack" data-stagger>
+          <div class="card card--lilac">
+            <span class="num">Patients</span>
+            <p>Questions about Vondeberi, where to buy, or a product concern → <strong>Customer care</strong></p>
+          </div>
+          <div class="card card--lilac">
+            <span class="num">Pharmacies</span>
+            <p>Stocking, distribution and orders → <strong>Sales</strong></p>
+          </div>
+          <div class="card card--dark">
+            <span class="num" style="color:var(--on-dark-3)">Doctors</span>
+            <p>Medical questions → <strong style="color:var(--on-dark)">HCP / medical team</strong>. Registered HCPs can also use the <a class="link-u" href="hcp.html" style="color:var(--gold-200)">HCP portal</a>.</p>
+          </div>
+        </div>
+        <form class="form" style="grid-column:6/span 7" data-form data-reveal novalidate>
+          <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="c-city">City</label><input id="c-city" name="city" autocomplete="address-level2"></div>
+          <fieldset class="field field--full">
+            <legend>Enquiry type</legend>
+            <div class="chips">
+              <label><input type="radio" name="enquiry" value="Patient" checked><span>Patient</span></label>
+              <label><input type="radio" name="enquiry" value="Pharmacy"><span>Pharmacy</span></label>
+              <label><input type="radio" name="enquiry" value="Doctor"><span>Doctor</span></label>
+              <label><input type="radio" name="enquiry" value="Report a product concern"><span>Report a product concern</span></label>
+              <label><input type="radio" name="enquiry" value="Other"><span>Other</span></label>
+            </div>
+          </fieldset>
+          <div class="field field--full"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+          <label class="check"><input type="checkbox" name="consent" required><span>I agree that Pharmatoka may use these details to respond to my enquiry, in line with the privacy policy. <span class="mono xs">[Consent wording per DPDP — Legal]</span></span></label>
+          <div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+            <span class="mono xs" style="color:var(--ink-3)">Preview form — not yet connected to an inbox</span>
+            <button class="btn btn--plum" type="submit" data-magnetic>Send message<span class="btn__ico"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          </div>
+          <p class="form__ok">Thank you — your message is on its way. We'll be in touch soon.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div style="height:var(--frame)"></div>
+<!--@footer-->
+<!--@scripts-->
+</body>
+</html>
