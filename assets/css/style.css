@@ -219,7 +219,8 @@ ul, ol { padding: 0; list-style: none; }
   border: 1px solid var(--line-strong); padding-right: 1rem; color: var(--ink);
   --hover-bg: var(--ink); --hover-fg: var(--paper);
 }
-.dark .btn--ghost, .on-dark .btn--ghost { border-color: var(--line-inv-strong); color: var(--on-dark); --hover-bg: var(--on-dark); --hover-fg: var(--aub-900); }
+.dark .btn--ghost, .on-dark .btn--ghost, .hero .btn--ghost { border-color: var(--line-inv-strong); color: var(--on-dark); --hover-bg: var(--on-dark); --hover-fg: var(--aub-900); }
+.dark .btn--ghost:hover, .on-dark .btn--ghost:hover, .hero .btn--ghost:hover { color: var(--hover-fg); }
 .btn--ghost .btn__ico { width: auto; height: auto; }
 .btn--sm { min-height: 2.6rem; font-size: .875rem; padding: .35rem .4rem .35rem 1.1rem; }
 .btn--sm .btn__ico { width: 1.85rem; height: 1.85rem; }
@@ -969,7 +970,7 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
   .btn:hover::before { transform: translateY(101%); }
   .btn:hover { color: var(--fg); }
   .btn--ghost:hover { color: var(--ink); }
-  .dark .btn--ghost:hover, .on-dark .btn--ghost:hover { color: var(--on-dark); }
+  .dark .btn--ghost:hover, .on-dark .btn--ghost:hover, .hero .btn--ghost:hover { color: var(--on-dark); }
   .btn:hover .btn__ico svg { animation: none; }
   .btn:active { opacity: .8; }
   .chap:hover { transform: none; box-shadow: none; }
@@ -1256,10 +1257,6 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
 /* keep storybook drawings inside the picture half */
 .bpage__vis { grid-template-rows: minmax(0, 1fr); }
 .bpage__vis > .scene { min-height: 0; }
-/* outline buttons on the dark hero photo */
-.hero .btn--ghost { color: var(--on-dark); border-color: var(--line-inv-strong); --hover-bg: var(--on-dark); --hover-fg: var(--aub-900); }
-@media (hover: none), (pointer: coarse) { .hero .btn--ghost:hover { color: var(--on-dark); } }
-
 /* large tablets, upright */
 @media (max-width: 1100px) and (orientation: portrait) {
   .hero__bottom { grid-template-columns: 1fr; }
