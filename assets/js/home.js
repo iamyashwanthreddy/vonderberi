@@ -12,6 +12,11 @@
     parent && parent.appendChild(n);
     return n;
   };
+  // phones, small tablets and phones held sideways (keep in step with style.css)
+  const compact = matchMedia('(max-width: 900px), (max-height: 540px) and (orientation: landscape)');
+  const small = Math.min(window.innerWidth, window.innerHeight) < 600;
+  // length of a pinned scene, in % of the screen height — shorter on small screens
+  const pinLen = (pct) => () => '+=' + Math.round(window.innerHeight * (pct / 100) * (compact.matches ? .6 : 1));
   const berrySVG = (size, fill = 'url(#g-berry)') => {
     const s = document.createElementNS(NS, 'svg');
     s.setAttribute('viewBox', '-50 -50 100 100');
@@ -29,9 +34,11 @@
 
     // floating berries + soft PAC bokeh
     const float = heroEl.querySelector('[data-hero-float]');
-    const berries = [
+    const berries = small ? [
+      { x: 80, y: 13, s: 62, d: 1.2 }, { x: 60, y: 21, s: 24, d: .8 }, { x: 48, y: 11, s: 18, d: .35, lilac: true },
+    ] : [
       { x: 78, y: 26, s: 110, d: 1.2 }, { x: 90, y: 60, s: 64, d: .8 },
-      { x: 66, y: 12, s: 38, d: .5 }, { x: 58, y: 64, s: 28, d: .35, lilac: true },
+      { x: 66, y: 12, s: 38, d: .5 }, { x: 58, y: window.innerHeight > window.innerWidth ? 40 : 64, s: 28, d: .35, lilac: true },
     ];
     const items = [];
     berries.forEach((b) => {
@@ -40,7 +47,7 @@
       if (b.d < .6) s.style.filter = `blur(${(1 - b.d) * 2.2}px) drop-shadow(0 10px 20px rgba(23,9,21,.4))`;
       float.appendChild(s); items.push({ node: s, d: b.d });
     });
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < (small ? 9 : 18); i++) {
       const d = document.createElement('i');
       const size = R(4, 14);
       Object.assign(d.style, {
@@ -131,14 +138,14 @@
     }
     // snow
     const snow = svg.querySelector('[data-hv-snow]');
-    for (let i = 0; i < 70; i++) {
+    for (let i = 0; i < (small ? 40 : 70); i++) {
       const f = el('circle', { cx: R(0, 1440), cy: R(-40, 900), r: R(1.2, 3.2), fill: '#fff', opacity: R(.4, .9) }, snow);
       if (!VB.reduce) gsap.to(f, { attr: { cy: '+=' + R(220, 420) }, x: R(-30, 30), duration: R(6, 12), repeat: -1, ease: 'none' });
     }
 
     // berries
     const bg = svg.querySelector('[data-hv-berries]');
-    const BERRIES = window.innerWidth < 700 ? 70 : 120;
+    const BERRIES = small ? 70 : 120;
     const berries = [];
     for (let i = 0; i < BERRIES; i++) {
       const y = R(578, 892);
@@ -184,7 +191,7 @@
 
     const tl = gsap.timeline({
       defaults: { ease: 'sine.inOut' },
-      scrollTrigger: { trigger: root, start: 'top top', end: '+=450%', pin: true, scrub: 1.2, anticipatePin: 1 },
+      scrollTrigger: { trigger: root, start: 'top top', end: pinLen(450), pin: true, scrub: 1.2, anticipatePin: 1 },
     });
     tl.to(steps[0], { scaleX: 1, duration: 1, ease: 'none' }, 0)
       .to(cnt, { v: 60, duration: 1, ease: 'power2.out', onUpdate: () => { countEl.textContent = Math.round(cnt.v); } }, 0)
@@ -240,7 +247,7 @@
     const tl = gsap.timeline({
       defaults: { ease: 'sine.inOut' },
       scrollTrigger: {
-        trigger: root, start: 'top top', end: '+=260%', pin: true, scrub: 1.2, anticipatePin: 1,
+        trigger: root, start: 'top top', end: pinLen(260), pin: true, scrub: 1.2, anticipatePin: 1,
         onUpdate: (self) => setLabel(self.progress < .36 ? 0 : self.progress < .7 ? 1 : 2),
       },
     });
@@ -284,7 +291,7 @@
     // PAC particles
     const pacG = svg.querySelector('[data-mech-pacs]');
     const pacs = [];
-    for (let i = 0; i < 46; i++) {
+    for (let i = 0; i < (small ? 30 : 46); i++) {
       const c = el('circle', { cx: 0, cy: 0, r: R(2.5, 5.5), fill: i % 3 ? '#c9a253' : '#f2b5c9' }, pacG);
       const x = R(10, 790);
       gsap.set(c, { x, y: R(-140, -20), opacity: 0 });
@@ -326,7 +333,7 @@
 
     const tl = gsap.timeline({
       defaults: { ease: 'sine.inOut' },
-      scrollTrigger: { trigger: root, start: 'top top', end: '+=400%', pin: true, scrub: 1.2, anticipatePin: 1 },
+      scrollTrigger: { trigger: root, start: 'top top', end: pinLen(400), pin: true, scrub: 1.2, anticipatePin: 1 },
     });
     // 1 — approach & attach
     tl.to(dots[0], { scaleX: 1, duration: 1, ease: 'none' }, 0);
@@ -439,6 +446,30 @@
     const root = document.querySelector('[data-hz]');
     if (!root) return;
     const track = root.querySelector('[data-hz-track]');
+    const bar = root.querySelector('[data-hz-bar]');
+    const mm = gsap.matchMedia();
+    let built = false;
+    // rotating a tablet swaps layouts: put the new triggers back in page order
+    const reorder = () => { if (built) gsap.delayedCall(.1, () => { ScrollTrigger.sort(); ScrollTrigger.refresh(); }); built = true; };
+
+    // small screens: a native swipe carousel
+    mm.add(compact.media, () => {
+      const onScroll = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        gsap.set(bar, { scaleX: max > 0 ? gsap.utils.clamp(.1, 1, .1 + .9 * track.scrollLeft / max) : 1 });
+      };
+      onScroll();
+      track.addEventListener('scroll', onScroll, { passive: true });
+      gsap.from(gsap.utils.toArray('.chap', track).slice(0, 4), {
+        y: 50, opacity: 0, duration: 1.5, stagger: .12, ease: 'expo.out', clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: track, start: 'top 85%', once: true },
+      });
+      reorder();
+      return () => { track.removeEventListener('scroll', onScroll); gsap.set(bar, { clearProps: 'transform' }); };
+    });
+
+    // larger screens: pinned, driven by vertical scroll
+    mm.add('(min-width: 901px) and (min-height: 541px), (min-width: 901px) and (orientation: portrait)', () => {
     const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
     const tween = gsap.to(track, {
       x: () => -dist(), ease: 'none',
@@ -446,13 +477,15 @@
         trigger: root, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
       },
     });
-    gsap.to('[data-hz-bar]', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: () => '+=' + dist(), scrub: true, invalidateOnRefresh: true } });
+    gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: () => '+=' + dist(), scrub: true, invalidateOnRefresh: true } });
     // each card eases up as it enters horizontally
     gsap.utils.toArray('.chap', track).forEach((c, i) => {
       gsap.from(c, {
         y: 60, rotation: 3, opacity: .3, ease: 'sine.out',
         scrollTrigger: { trigger: c, containerAnimation: tween, start: 'left 100%', end: 'left 60%', scrub: true },
       });
+    });
+    reorder();
     });
     if (VB.reduce) return;
     gsap.utils.toArray('[data-wiggle]').forEach((p) => gsap.fromTo(p, { attr: { d: 'M95 110 c 5 -6, 10 6, 15 0 s 10 6, 15 0' } }, { attr: { d: 'M95 110 c 5 6, 10 -6, 15 0 s 10 -6, 15 0' }, duration: .5, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
@@ -480,7 +513,7 @@
   function ambient() {
     const box = document.querySelector('[data-cta-berries]');
     if (box) {
-      const spots = [{ x: 8, y: 22, s: 70 }, { x: 86, y: 18, s: 54 }, { x: 14, y: 76, s: 40, l: 1 }, { x: 90, y: 72, s: 86 }, { x: 74, y: 44, s: 26, l: 1 }, { x: 24, y: 48, s: 22 }];
+      const spots = small ? [{ x: -5, y: 5, s: 50 }, { x: 87, y: 3, s: 42 }, { x: 86, y: 84, s: 58 }, { x: 3, y: 86, s: 30, l: 1 }] : [{ x: 8, y: 22, s: 70 }, { x: 86, y: 18, s: 54 }, { x: 14, y: 76, s: 40, l: 1 }, { x: 90, y: 72, s: 86 }, { x: 74, y: 44, s: 26, l: 1 }, { x: 24, y: 48, s: 22 }];
       spots.forEach((p, i) => {
         const s = berrySVG(p.s, p.l ? 'url(#g-berry-lilac)' : 'url(#g-berry)');
         s.style.left = p.x + '%'; s.style.top = p.y + '%';
@@ -504,5 +537,24 @@
     chapters();
     evidence();
     ambient();
+    restOffscreen();
   });
+
+  /* Endless loops rest while their section is off screen (saves battery) */
+  function restOffscreen() {
+    if (!('IntersectionObserver' in window)) return;
+    const loops = gsap.globalTimeline.getChildren(false, true, false).filter((t) => t.repeat() === -1 && !t.scrollTrigger);
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      (groups.get(e.target) || []).forEach((t) => (e.isIntersecting ? t.play() : t.pause()));
+    }), { rootMargin: '15% 0px' });
+    const groups = new Map();
+    loops.forEach((t) => {
+      const n = t.targets()[0];
+      const sec = n && n.closest && n.closest('section, [data-hero], [data-harvest]');
+      if (!sec) return;
+      if (!groups.has(sec)) groups.set(sec, []);
+      groups.get(sec).push(t);
+    });
+    groups.forEach((_, sec) => io.observe(sec));
+  }
 })();

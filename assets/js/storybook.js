@@ -279,7 +279,7 @@
     const to = pages[n];
     const fwd = n > cur;
     const prevScene = scenes[cur + 1];
-    rail && rail.classList.remove('is-open');
+    setRail(false);
 
     if (VB.reduce) {
       from.classList.remove('is-active'); to.classList.add('is-active');
@@ -326,7 +326,11 @@
   prevBtn.addEventListener('click', () => go(cur - 1));
   nextBtn.addEventListener('click', () => go(cur + 1));
   $$('[data-next]').forEach((b) => b.addEventListener('click', () => go(cur + 1)));
-  $('[data-rail-toggle]') && $('[data-rail-toggle]').addEventListener('click', () => rail.classList.toggle('is-open'));
+  const railBtn = $('[data-rail-toggle]');
+  const setRail = (open) => { rail.classList.toggle('is-open', open); railBtn && railBtn.setAttribute('aria-expanded', open); };
+  railBtn && railBtn.addEventListener('click', () => setRail(!rail.classList.contains('is-open')));
+  document.addEventListener('click', (e) => { if (rail.classList.contains('is-open') && !e.target.closest('[data-rail], [data-rail-toggle]')) setRail(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setRail(false); });
 
   document.addEventListener('keydown', (e) => {
     if (e.target.closest('input, textarea, select')) return;
