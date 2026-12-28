@@ -2,22 +2,27 @@
 // Usage:  node _src/build.mjs   (writes the finished .html files to the project root)
 //
 // In a page:  <!--@head-->  <!--@chrome-->  <!--@footer-->  <!--@scripts-->
-// Header variant: put  <!--@hdr on-dark-->  anywhere in the page to give the header a class.
+// Any file in _src/partials can be used this way, e.g. <!--@pack-->.
+// Icons:      {{arrow}}  {{out}}  {{down}}  {{info}}  → inline <svg><use>
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
-const part = (n) => readFileSync(join(here, 'partials', n + '.html'), 'utf8');
-const partials = { head: part('head'), chrome: part('chrome'), footer: part('footer'), scripts: part('scripts') };
+const partials = Object.fromEntries(
+  readdirSync(join(here, 'partials')).filter((f) => f.endsWith('.html'))
+    .map((f) => [f.slice(0, -5), readFileSync(join(here, 'partials', f), 'utf8').trimEnd()]),
+);
 
 for (const file of readdirSync(join(here, 'pages')).filter((f) => f.endsWith('.html'))) {
   let html = readFileSync(join(here, 'pages', file), 'utf8');
-  const hdr = (html.match(/<!--@hdr ([^>]*?)-->/) || [, ''])[1].trim();
-  html = html.replace(/<!--@hdr [^>]*?-->\n?/, '');
-  html = html.replace(/<!--@(head|chrome|footer|scripts)-->/g, (_, k) => partials[k]);
-  html = html.replace('{{HDR_CLASS}}', hdr);
+  const stitch = (s) => s.replace(/<!--@([\w-]+)-->/g, (m, k) => {
+    if (!(k in partials)) throw new Error(`${file}: no partial called "${k}"`);
+    return stitch(partials[k]);
+  });
+  html = stitch(html);
+  html = html.replace(/\{\{(\w+)\}\}/g, (_, n) => `<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-${n}"/></svg>`);
   writeFileSync(join(root, file), html);
   console.log('built', file);
 }

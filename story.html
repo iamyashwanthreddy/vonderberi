@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22101f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Open+Sans:wght@300..800&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  // "js" hides content that will animate in. If the motion scripts never arrive
+  // (blocked CDN, slow network) it is removed again so the page is always readable.
+  (function (h) {
+    h.classList.add('js');
+    try {
+      if (sessionStorage.getItem('vb-seen')) h.classList.add('no-pre');
+      if (sessionStorage.getItem('vb-pt')) h.classList.add('pt-in');
+    } catch (e) {}
+    setTimeout(function () { if (!window.VB || !VB.ready) h.classList.remove('js', 'pt-in'); }, 6000);
+  })(document.documentElement);
+</script>
+<noscript><style>.pre{display:none}</style></noscript>
+<link rel="stylesheet" href="assets/css/story.css">
+<title>The Vondeberi story — ten chapters, one small berry</title>
+<meta name="description" content="A story in ten chapters about the cranberry, your gut, and the PAC idea behind Vondeberi.">
+</head>
+<body data-page="story" id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h11.5M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2v11.5M3.5 9 8 13.5 12.5 9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.2v4M8 4.8v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="mol" viewBox="190 155 320 250">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M210 200 230 165.4H270L290 200 270 234.6H230Z"/>
+        <path d="M290 200 310 165.4H350L370 200 350 234.6H310"/>
+        <path d="M370 200 405 180 440 200H480L500 234.6 480 269.2H440L420 234.6 440 200"/>
+        <path d="M250 234.6 240 290"/>
+        <path d="M200 324 220 289.4H260L280 324 260 358.6H220Z"/>
+        <path d="M280 324 300 289.4H340L360 324 340 358.6H300"/>
+        <path d="M360 324 395 304 430 324H470L490 358.6 470 393.2H430L410 358.6 430 324"/>
+        <path stroke-dasharray="4 6" d="M230 234.6C205 260 205 280 220 289.4"/>
+      </g>
+      <g fill="currentColor"><circle cx="230" cy="165.4" r="5"/><circle cx="480" cy="200" r="5"/><circle cx="500" cy="234.6" r="5"/><circle cx="220" cy="358.6" r="5"/><circle cx="490" cy="358.6" r="5"/><circle cx="470" cy="393.2" r="5"/></g>
+    </symbol>
+    <radialGradient id="g-berry" cx="34%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#ee6a86"/><stop offset=".3" stop-color="#bd2850"/><stop offset=".72" stop-color="#7f1635"/><stop offset="1" stop-color="#3f081b"/>
+    </radialGradient>
+    <radialGradient id="g-rim" cx="42%" cy="36%" r="66%"><stop offset=".8" stop-color="#f2b5c9" stop-opacity="0"/><stop offset="1" stop-color="#f2b5c9" stop-opacity=".38"/></radialGradient>
+    <radialGradient id="g-shine"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+
+<div class="pre" aria-hidden="true">
+  <svg class="pre__ring" viewBox="0 0 200 200" data-pre-ring></svg>
+  <span class="pre__count">0</span>
+</div>
+<div class="pt" aria-hidden="true"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle class="mark__ring" cx="20" cy="21.5" r="17"/><circle class="mark__berry" cx="20" cy="21.5" r="12.5"/><path class="mark__v" d="M14.8 17.4 L20 26.6 L25.2 17.4"/><path class="mark__leaf" d="M20.6 9.1 C 21.6 4.4, 26.2 2.3, 30.8 3.1 C 29.5 7.6, 25.3 10.2, 20.6 9.1 Z"/></svg></div>
+<div class="cur" aria-hidden="true"><span></span></div>
+
+<header class="hdr" data-hdr>
+  <div class="hdr__bar">
+    <a class="logo" href="index.html" aria-label="Vondeberi, home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle class="mark__ring" cx="20" cy="21.5" r="17"/><circle class="mark__berry" cx="20" cy="21.5" r="12.5"/><path class="mark__v" d="M14.8 17.4 L20 26.6 L25.2 17.4"/><path class="mark__leaf" d="M20.6 9.1 C 21.6 4.4, 26.2 2.3, 30.8 3.1 C 29.5 7.6, 25.3 10.2, 20.6 9.1 Z"/></svg><span>vondeberi<sup>®</sup></span></a>
+    <nav class="hdr__nav" aria-label="Main">
+      <a href="story.html" data-nav="story">The story</a>
+      <a href="index.html#science" data-nav="science">Science</a>
+      <a href="product.html" data-nav="product">Product</a>
+      <a href="faq.html" data-nav="faq">FAQs</a>
+      <a href="hcp.html" data-nav="hcp">For HCPs</a>
+      <a href="contact.html" data-nav="contact">Contact</a>
+    </nav>
+    <div class="hdr__act">
+      <a class="btn btn--sm hdr__cta" href="product.html#availability" data-magnet><span>Where to buy</span><i class="btn__i"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn><span data-menu-label>Menu</span><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" data-menu data-lenis-prevent>
+  <nav aria-label="Menu">
+    <a href="index.html">Home</a>
+    <a href="story.html">The story</a>
+    <a href="index.html#science">Science</a>
+    <a href="product.html">Product</a>
+    <a href="faq.html">FAQs</a>
+    <a href="hcp.html">For HCPs</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn btn--light" href="product.html#availability"><span>Where to buy</span><i class="btn__i"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
+    <p>A Pharmatoka brand, sister to ellura.</p>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- OPENING: berries on a flooded bog. The water answers the cursor. -->
+  <section class="open slab dark" data-dark data-water data-cursor="Touch the water" aria-label="Introduction">
+    <div class="open__text">
+      <h1 class="mega" data-split>Ten chapters, <span class="serif">one small berry.</span></h1>
+      <div class="open__foot">
+        <p class="lead soft" data-up>The cranberry, your gut, and the PAC idea behind Vondeberi.</p>
+        <div class="row" data-up>
+          <a class="btn" href="#ch-1" data-magnet><span>Begin the story</span><i class="btn__i"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-down"/></svg></i></a>
+          <a class="btn btn--ghost" href="hcp.html" data-magnet>For doctors: enter the HCP portal</a>
+        </div>
+      </div>
+    </div>
+    <svg class="open__water" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f3a63"/><stop offset=".4" stop-color="#51244b"/><stop offset="1" stop-color="#22101f"/></linearGradient></defs>
+      <path data-w-back fill="#6a3862" fill-opacity=".45"/>
+      <path data-w-body fill="url(#wt)" fill-opacity=".93"/>
+      <path data-w-line fill="none" stroke="#f2b5c9" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="open__berries" data-w-berries aria-hidden="true"></div>
+  </section>
+
+  <!-- 1 -->
+  <section class="ch sec" id="ch-1" data-ch="Different">
+    <div class="wrap two">
+      <p class="ch__n a12"><span class="label" data-scramble>Chapter 1</span></p>
+      <h2 class="mega a12" data-split>We think <span class="serif">differently.</span></h2>
+      <div class="a6"><div class="media fruit" data-img data-hot style="aspect-ratio:4/3.4"><img src="assets/images/cranberry-cut-1600.webp" srcset="assets/images/cranberry-cut-800.webp 800w, assets/images/cranberry-cut-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Halved cranberries showing their air chambers" loading="lazy"></div></div>
+      <div class="b5 prose">
+        <p class="h3" data-words style="color:var(--fg)">Most cranberry products talk about the fruit. We talk about the molecule.</p>
+        <p data-up>The good in a cranberry isn't its colour, its taste, or its sugar. It's a family of natural compounds called <strong>proanthocyanidins — PACs</strong>.</p>
+        <p data-up>Most products never tell you how much PAC they contain. We built Vondeberi the opposite way: a transparent, standardised dose of PACs, with almost no sugar.</p>
+        <p class="note" data-up>We'll start where the story really begins: inside your stomach.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="ch slab dark" id="ch-2" data-ch="The problem" data-dark>
+    <div class="wrap two mid">
+      <div class="tummy a6" data-tummy data-cursor="It follows you">
+        <svg viewBox="60 -10 330 380" aria-hidden="true" data-draw>
+          <path d="M150 60C110 70 90 120 110 160 130 200 100 230 120 280 140 330 230 350 280 310 330 270 320 210 290 190 260 170 230 190 215 165 200 140 215 100 190 70"/>
+          <path d="M150 60C148 40 158 20 166 0M190 70C186 50 192 26 198 8"/>
+          <path d="M280 310C304 330 330 340 362 338M310 262C330 292 344 304 366 306"/>
+          <path class="faint" d="M128 172C148 204 136 240 158 272 180 302 240 312 272 286M150 120C146 150 158 176 172 200 186 226 176 246 200 262 224 278 252 268 270 246"/>
+        </svg>
+        <canvas aria-hidden="true"></canvas>
+        <p class="cap">Friendly anatomy, not to scale</p>
+      </div>
+      <div class="b6 prose">
+        <p class="ch__n"><span class="label" data-scramble>Chapter 2</span></p>
+        <h2 class="h1" data-split>The problem hiding <span class="serif">in plain sight.</span></h2>
+        <p class="lead" data-up>Meet <strong>Helicobacter pylori</strong> — <em>H. pylori</em> for short. A tiny, spiral bacterium that quietly lives in the stomachs of billions of people.</p>
+        <p data-up>It is tougher than it looks: it survives in acid strong enough to burn skin, and it usually spreads through contaminated food and water.</p>
+        <p data-up>Left unchecked, it's linked to acidity, ulcers, and more serious stomach conditions over time. The World Health Organization lists <em>H. pylori</em> as a <strong>Group 1 carcinogen</strong>.<span class="dag">†</span></p>
+        <p data-up>Here's the part most people don't know: it's <strong>extremely common in India</strong>.<span class="dag">†</span> <span class="todo">Public-health statistic + citation to be added</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="ch sec" id="ch-3" data-ch="Your gut">
+    <div class="wrap two mid">
+      <div class="a6 prose">
+        <p class="ch__n"><span class="label" data-scramble>Chapter 3</span></p>
+        <h2 class="h1" data-split>Your gut is smarter <span class="serif">than you think.</span></h2>
+        <p class="lead" data-up>Your gut is home to trillions of bacteria — good and bad — living in balance. Doctors call that balance <strong>homeostasis</strong>.</p>
+        <p data-up>When the balance tips toward the unhealthy side — <strong>dysbiosis</strong> — it opens the door for troublemakers like <em>H. pylori</em>.</p>
+      </div>
+      <div class="b5 dish" data-dish>
+        <svg viewBox="0 0 400 400" aria-hidden="true"><g data-dish-ring></g><circle cx="200" cy="200" r="158" fill="#fdfbfc" stroke="#51244b" stroke-opacity=".2"/><g data-dish-dots></g></svg>
+        <label class="dish__ctl"><span>Tip the balance</span><input type="range" min="0" max="100" value="12" aria-label="Tip the balance from homeostasis to dysbiosis" data-dish-range><output data-dish-out>Homeostasis</output></label>
+      </div>
+      <div class="a12 ninety">
+        <p class="ninety__n" aria-hidden="true"><span data-count="90">90</span>%</p>
+        <div class="prose">
+          <p class="lead" data-up>There's a reason the gut is called the "second brain": around <strong>90% of your serotonin</strong> — the "happy hormone" — is made in the gut.<span class="dag">†</span> When your gut is unsettled, you feel it far beyond digestion.</p>
+          <p class="note" data-up>So the real question becomes: can we protect the gut, instead of only reacting to problems later?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="ch slab dark plum" id="ch-4" data-ch="The challenge" data-dark>
+    <div class="wrap">
+      <p class="ch__n"><span class="label" data-scramble>Chapter 4</span></p>
+      <h2 class="h2" data-split style="max-width:16ch">The challenge with the <span class="serif">usual approach.</span></h2>
+      <div class="cards--two prose" style="margin-top:2.4rem">
+        <p data-up>When <em>H. pylori</em> is found, doctors treat it — and that medical treatment matters.</p>
+        <p data-up>But there's a growing problem: <strong>antibiotic resistance</strong>. In a meaningful share of cases, the standard medicines don't work as well as they should.<span class="dag">†</span></p>
+      </div>
+      <div class="flip" data-flip>
+        <p class="soft">That's why researchers started asking a different question — a <strong>"reverse" question</strong>:</p>
+        <p class="mega flip__a"><span data-flip-a>Instead of only fighting the bacteria after it settles in,</span></p>
+        <p class="mega flip__b" data-flip-b>can we make it harder for it to <span class="serif">settle in at all?</span></p>
+      </div>
+      <p class="note" data-up>That question leads to a small, tart, red berry.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="ch bog" id="ch-5" data-ch="The cranberry" data-bog>
+    <div class="bog__pin" data-bog-pin>
+      <div class="bog__track" data-bog-track>
+        <div class="bog__p bog__p--title">
+          <p class="ch__n"><span class="label" data-scramble>Chapter 5</span></p>
+          <h2 class="h1" data-split>The cranberry, <span class="serif">a story worth telling.</span></h2>
+          <p class="lead soft">Our story travels to a port town and a man named <strong>Captain Henry Hall</strong>, credited with first cultivating the cranberry generations ago.</p>
+        </div>
+        <figure class="bog__p bog__p--img" style="--w:62vw"><img src="assets/images/cranberry-plant-1600.webp" srcset="assets/images/cranberry-plant-800.webp 800w, assets/images/cranberry-plant-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 65vw" alt="Low berry plants with red fruit" loading="lazy" data-bog-img></figure>
+        <div class="bog__p bog__p--text">
+          <svg class="bog__art" viewBox="0 0 420 200" aria-hidden="true" data-draw><path d="M0 60H420"/><path d="M0 92C40 88 80 96 120 92S200 88 240 92 340 96 420 92" /><path d="M0 124H420M0 156H420" stroke-dasharray="2 9"/><path d="M60 60V24M60 24H78M330 60V32" /><path d="M78 24H330" stroke="#b3234c"/></svg>
+          <p class="lead">Growing them is almost theatrical. In the beds of <strong>New Jersey</strong>, farmers lay special sand over winter ice, laser-level it, and plant beds that can keep producing for <strong>almost 60 years</strong>.<span class="dag">†</span></p>
+        </div>
+        <div class="bog__p bog__p--num" aria-hidden="true"><b data-bog-n>60</b><span class="serif">years</span></div>
+        <figure class="bog__p bog__p--img" style="--w:78vw"><img src="assets/images/cranberry-bog-1600.webp" srcset="assets/images/cranberry-bog-800.webp 800w, assets/images/cranberry-bog-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 80vw" alt="Two farmers gathering floating cranberries in a flooded bog" loading="lazy" data-bog-img><figcaption>Photo: Lesly Derksen / Unsplash</figcaption></figure>
+        <div class="bog__p bog__p--text">
+          <p class="lead">Then comes the magic: the fields are <strong>flooded with water</strong>. Each cranberry holds a tiny pocket of air — a natural vacuum — so the berries <strong>float</strong> to the surface and are gently gathered. Few fruits are harvested so beautifully.</p>
+          <p class="note">But the reason we chose the cranberry isn't the harvest. It's what's inside.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="ch sec tint" id="ch-6" data-ch="The ingredient">
+    <div class="wrap two">
+      <p class="ch__n a12"><span class="label" data-scramble>Chapter 6</span></p>
+      <h2 class="mega a12" data-split>The ingredient: <span class="serif">PACs.</span></h2>
+      <div class="a12 bond" data-bond aria-hidden="true"><svg viewBox="0 0 1300 330"></svg></div>
+      <p class="lead a6" data-up>Inside every cranberry is a group of natural compounds called <strong>proanthocyanidins — PACs</strong>. Among common berries, <strong>cranberries carry the highest levels of PACs</strong>.<span class="dag">†</span></p>
+      <div class="b5 prose">
+        <p data-up>There's a catch: the native berry is intensely tart (<em>khatta</em>), which is why it's rarely eaten fresh in India — and juices and dried forms are often loaded with sugar to make them palatable.</p>
+        <p data-up>Vondeberi takes a cleaner route: we extract the <strong>pure PACs</strong> and leave the sugar behind.</p>
+        <p class="note" data-up>Next: what PACs actually do.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="ch slab dark" id="ch-7" data-ch="How it works" data-dark>
+    <div class="wrap">
+      <p class="ch__n"><span class="label" data-scramble>Chapter 7</span></p>
+      <div class="head" style="margin-bottom:2.4rem">
+        <h2 class="h1" data-split>How it works: the <span class="serif">anti-adhesion idea.</span></h2>
+        <p class="soft" data-up>Normally, <em>H. pylori</em> uses its tail-like <strong>flagella</strong> to swim down and <strong>attach</strong> to the stomach's protective <strong>mucin layer</strong> — and attachment is how the trouble begins.</p>
+      </div>
+    </div>
+    <div class="coat" data-coat data-cursor="Lay the coating"><canvas role="img" aria-label="Illustration: bacteria gripping the stomach lining lose their hold as a smooth coating of cranberry PACs is laid over it"></canvas><p class="cap">Move across the surface to lay the coating. Illustrative.</p></div>
+    <div class="wrap two" style="padding-top:clamp(2rem,4vw,4rem)">
+      <div class="a7 prose">
+        <p class="lead" data-up>Cranberry PACs work on a simple, elegant principle doctors call <strong>anti-adhesion</strong>. Think of them as adding a <strong>smooth, slippery coating</strong> over the surface — so it becomes <strong>harder for the bacteria to grip and hold on</strong>. What can't hold on gets carried away naturally.</p>
+        <p class="note" data-up>The idea is not to attack — it's to not give the bacteria a place to stay.</p>
+      </div>
+      <div class="b5 stack small soft">
+        <p data-up>It's the same principle behind our sister brand <strong>ellura</strong>, which works in the urinary tract rather than the stomach.</p>
+        <p data-up><strong>Are you a healthcare professional?</strong> The detailed mechanism, dosing and the clinical evidence are in our HCP portal.</p>
+        <a class="link" href="hcp.html" data-up style="color:var(--fg)">HCP portal <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="ch sec" id="ch-8" data-ch="Vondeberi">
+    <div class="wrap two mid">
+      <div class="a5 prose">
+        <p class="ch__n"><span class="label" data-scramble>Chapter 8</span></p>
+        <h2 class="h1" data-split>Introducing <span class="serif">Vondeberi.</span></h2>
+        <p class="lead" data-up><strong>Vondeberi</strong> is pure cranberry, reimagined as a modern gut-wellness supplement.</p>
+        <ul class="ticks" data-stagger>
+          <li><strong>36 mg of pure proanthocyanidins (PACs)</strong> in every sachet — clearly stated on the pack.<span class="dag">†</span></li>
+          <li><strong>Almost no sugar</strong> — made with India, and the world's diabetes capital, in mind.</li>
+          <li>A clean <strong>anti-adhesion</strong> approach to everyday gut wellness.</li>
+          <li>Designed to be used <strong>alongside</strong> your doctor's advice — not instead of it.</li>
+        </ul>
+        <p class="note" data-up>One sachet. A glass of water. A simpler way to give your gut the cranberry's real benefit.</p>
+        <div class="row" data-up style="margin-top:2rem">
+          <a class="btn" href="product.html#availability" data-magnet><span>Where to buy</span><i class="btn__i"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
+          <a class="btn btn--ghost" href="index.html#science" data-magnet>Read the science</a>
+        </div>
+      </div>
+      <div class="b6 stack"><div class="pack" data-pack data-hot>
+  <div class="pack__float">
+    <div class="box" data-box>
+      <div class="box__f box__front">
+        <div class="box__brand"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle class="mark__ring" cx="20" cy="21.5" r="17"/><circle class="mark__berry" cx="20" cy="21.5" r="12.5"/><path class="mark__v" d="M14.8 17.4 L20 26.6 L25.2 17.4"/><path class="mark__leaf" d="M20.6 9.1 C 21.6 4.4, 26.2 2.3, 30.8 3.1 C 29.5 7.6, 25.3 10.2, 20.6 9.1 Z"/></svg><b>vondeberi</b></div>
+        <span class="box__line">Cranberry PAC · Gut wellness</span>
+        <p class="box__claim">Pure cranberry <span class="serif">PACs</span></p>
+        <div class="box__band"><span>Alu-Alu sachets</span><span>Low sugar</span></div>
+        <div class="box__seal"><b>36 mg</b><small>High PAC</small></div>
+        <i class="box__shine" data-shine></i>
+      </div>
+      <div class="box__f box__side"><span>vondeberi · 36 mg PACs</span></div>
+      <div class="box__f box__top"></div>
+    </div>
+    <div class="sachet" data-sachet><b>vondeberi</b><i></i><small>36 mg PACs</small></div>
+  </div>
+  <span class="pack__note">Pack visual is illustrative</span>
+</div>
+        <div class="disc" data-up><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-info"/></svg><span>Vondeberi is a nutraceutical (FSSAI) and is not a substitute for medical treatment. Use under medical supervision where applicable.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="ch slab dark" id="ch-9" data-ch="The evidence" data-dark>
+    <div class="wrap">
+      <p class="ch__n"><span class="label" data-scramble>Chapter 9</span></p>
+      <div class="head">
+        <h2 class="h1" data-split>The <span class="serif">evidence.</span></h2>
+        <p class="lead soft" data-up>We don't ask you to take cranberry on faith. The science has been building for decades.</p>
+      </div>
+      <ol class="years">
+        <li><b>2001</b><p>A <strong>landmark 2001 publication</strong> helped establish how seriously <em>H. pylori</em> should be taken.<span class="dag">†</span></p></li>
+        <li><b>2021</b><p>A <strong>2021 double-blind, randomised, placebo-controlled trial</strong> studied cranberry and <em>H. pylori</em> — the gold standard of study design.<span class="dag">†</span></p></li>
+        <li><b>2025</b><p>Research into PACs continues, with papers <strong>as recent as 2025</strong>.<span class="dag">†</span></p></li>
+      </ol>
+      <div class="two" style="margin-top:3rem">
+        <p class="note a5" data-up>We keep this library current — and open.</p>
+        <div class="b5 stack small soft">
+          <p data-up><strong>For healthcare professionals:</strong> full citations, study summaries, PDFs and our own clinical data are in the HCP portal.</p>
+          <a class="link" href="hcp.html" data-up style="color:var(--fg)">HCP portal <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="ch sec" id="ch-10" data-ch="Using it">
+    <div class="wrap two">
+      <p class="ch__n a12"><span class="label" data-scramble>Chapter 10</span></p>
+      <h2 class="mega a12" data-split>Using <span class="serif">Vondeberi.</span></h2>
+      <div class="a5"><div class="slab dark use" style="margin:0"><div class="glass" data-glass>
+  <svg viewBox="70 10 360 370" aria-hidden="true">
+    <defs>
+      <clipPath id="gl-clip"><path d="M178 132H322L308 338Q306 350 294 350H206Q194 350 192 338Z"/></clipPath>
+      <linearGradient id="gl-foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0ecf2"/><stop offset=".45" stop-color="#c8c1cf"/><stop offset=".7" stop-color="#f4f1f6"/><stop offset="1" stop-color="#b8b0c0"/></linearGradient>
+    </defs>
+    <g data-gl-ticks stroke="currentColor"></g>
+    <g clip-path="url(#gl-clip)">
+      <path data-gl-water fill="#d9c3e2" fill-opacity=".22" d="M170 190C200 184 230 196 250 190S300 184 330 190V360H170Z"/>
+      <path data-gl-tint fill="#f2b5c9" fill-opacity="0" d="M170 190C200 184 230 196 250 190S300 184 330 190V360H170Z"/>
+      <g data-gl-swirl fill="none" stroke="#f8eef3" stroke-opacity=".28" stroke-width="1.3"><ellipse cx="250" cy="250" rx="40" ry="7"/><ellipse cx="250" cy="282" rx="28" ry="5.5"/><ellipse cx="250" cy="312" rx="16" ry="4"/></g>
+      <g data-gl-bubbles fill="#f8eef3" fill-opacity=".6"></g>
+      <g data-gl-grains></g>
+    </g>
+    <path d="M178 132H322L308 338Q306 350 294 350H206Q194 350 192 338Z" fill="none" stroke="#f8eef3" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M191 152 201 318" stroke="#fff" stroke-opacity=".18" stroke-width="4" stroke-linecap="round"/>
+    <g data-gl-sachet>
+      <rect width="74" height="104" rx="3" fill="url(#gl-foil)"/>
+      <path d="M0 9H74M0 95H74" stroke="#381a33" stroke-opacity=".25" stroke-dasharray="2 2"/>
+      <rect data-gl-tear x="52" width="22" height="9" fill="url(#gl-foil)"/>
+      <text x="37" y="52" text-anchor="middle" font-family="Open Sans, sans-serif" font-weight="600" font-size="13" fill="#451f40" letter-spacing="-.6">vondeberi</text>
+      <text x="37" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.5" fill="#451f40" letter-spacing=".6">36 MG PACS</text>
+    </g>
+  </svg>
+</div></div></div>
+      <div class="b6 stack" style="--gap:3rem">
+        <div>
+          <h3 class="h3" style="margin-bottom:.8rem">How to use</h3>
+          <ul class="ticks" data-stagger>
+            <li>Typically <strong>one sachet a day</strong>, mixed in water.<span class="dag">†</span></li>
+            <li>For gut-wellness support, taken over a <strong>course of weeks</strong>.<span class="dag">†</span></li>
+            <li><strong>Dose depends on your goal</strong> — maintaining a healthy gut, or supporting care under your doctor's guidance.</li>
+          </ul>
+          <p style="margin-top:.9rem"><span class="todo">To be finalised with Medical/Regulatory</span></p>
+        </div>
+        <div style="margin-top:3rem">
+          <h3 class="h3" style="margin-bottom:.8rem">Please remember</h3>
+          <ul class="ticks" data-stagger>
+            <li>Vondeberi is a <strong>nutraceutical supplement (FSSAI)</strong> — not a medicine and not a replacement for prescribed treatment.</li>
+            <li>If you're managing an <em>H. pylori</em> infection, use Vondeberi <strong>alongside your doctor's standard treatment</strong>, under medical supervision.</li>
+            <li>Choosing cranberry the natural way instead? Prefer <strong>unsweetened</strong> dried cranberries or <strong>unsweetened</strong> juice.</li>
+          </ul>
+        </div>
+      </div>
+      <nav class="idx a12" aria-label="Where next">
+        <a href="product.html"><span class="label"></span><strong>Full product information</strong><span></span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="faq.html"><span class="label"></span><strong>Vondeberi FAQs</strong><span></span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="contact.html?type=concern"><span class="label"></span><strong>Report a product concern</strong><span></span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </nav>
+      <p class="a12"><span class="todo">Draft copy, pending sign-off</span></p>
+    </div>
+  </section>
+</main>
+
+<!-- where you are in the story -->
+<nav class="dock" aria-label="Chapters" data-dock>
+  <ol class="dock__list" id="dock-list" data-dock-list data-lenis-prevent></ol>
+  <button type="button" class="dock__btn" aria-expanded="false" aria-controls="dock-list" data-dock-btn>
+    <span class="dock__n" data-dock-n>1</span><span data-dock-name>Different</span>
+    <span class="dock__bar"><i data-dock-bar></i></span>
+  </button>
+</nav>
+
+<footer class="ftr slab dark" data-dark>
+  <div class="ftr__top">
+    <p class="h3 ftr__say">Pure cranberry PACs for everyday gut <span class="serif">wellness.</span></p>
+    <nav class="ftr__cols" aria-label="Footer">
+      <div><h2 class="label">Explore</h2><ul>
+        <li><a href="story.html">The story</a></li>
+        <li><a href="index.html#science">The science</a></li>
+        <li><a href="product.html">Product information</a></li>
+        <li><a href="product.html#ingredients">Ingredients &amp; quality</a></li>
+        <li><a href="product.html#availability">Availability</a></li></ul></div>
+      <div><h2 class="label">Help</h2><ul>
+        <li><a href="faq.html">FAQs</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+        <li><a href="contact.html?type=concern">Report a product concern</a></li>
+        <li><a href="hcp.html">For healthcare professionals</a></li></ul></div>
+      <div><h2 class="label">The family</h2><ul>
+        <li><a href="https://pharma-eutt.vercel.app/" target="_blank" rel="noopener">Pharmatoka</a></li>
+        <li><a href="https://ellura-v2.vercel.app/" target="_blank" rel="noopener">ellura, urinary wellness</a></li></ul></div>
+      <div><h2 class="label">Legal</h2><ul>
+        <li><a href="#">Privacy policy</a></li>
+        <li><a href="#">Terms of use</a></li>
+        <li><a href="#">Regulatory information</a></li>
+        <li><a href="#">Cookie settings</a></li></ul></div>
+    </nav>
+  </div>
+  <div class="ftr__disc">
+    <p><strong>Nutraceutical disclaimer.</strong> Vondeberi is a nutraceutical supplement regulated by FSSAI. It is not a medicine and is not intended to diagnose, treat, cure or prevent any disease. It is not a substitute for medical treatment — use under medical supervision where applicable. <span class="todo">Exact FSS 2022 wording pending Regulatory</span></p>
+    <p><strong>FSSAI Lic. No.</strong> 000000000000000 <span class="todo">To be added</span><br>† Statements marked with a dagger are pending Medical &amp; Regulatory verification.</p>
+  </div>
+  <div class="ftr__word" aria-hidden="true" data-proximity><span>v</span><span>o</span><span>n</span><span>d</span><span>e</span><span>b</span><span>e</span><span>r</span><span>i</span></div>
+  <div class="ftr__base">
+    <span>© <span data-year>2026</span> Pharmatoka. All rights reserved.</span>
+    <a href="#top" data-to-top>Back to top</a>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script defer src="assets/js/main.js"></script>
+<script defer src="assets/js/scenes.js"></script>
+<script defer src="assets/js/story.js"></script>
+</body>
+</html>
