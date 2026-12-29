@@ -283,21 +283,9 @@
       </div>
       <div class="b6 stack"><div class="pack" data-pack data-hot>
   <div class="pack__float">
-    <div class="box" data-box>
-      <div class="box__f box__front">
-        <div class="box__brand"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle class="mark__ring" cx="20" cy="21.5" r="17"/><circle class="mark__berry" cx="20" cy="21.5" r="12.5"/><path class="mark__v" d="M14.8 17.4 L20 26.6 L25.2 17.4"/><path class="mark__leaf" d="M20.6 9.1 C 21.6 4.4, 26.2 2.3, 30.8 3.1 C 29.5 7.6, 25.3 10.2, 20.6 9.1 Z"/></svg><b>vondeberi</b></div>
-        <span class="box__line">Cranberry PAC · Gut wellness</span>
-        <p class="box__claim">Pure cranberry <span class="serif">PACs</span></p>
-        <div class="box__band"><span>Alu-Alu sachets</span><span>Low sugar</span></div>
-        <div class="box__seal"><b>36 mg</b><small>High PAC</small></div>
-        <i class="box__shine" data-shine></i>
-      </div>
-      <div class="box__f box__side"><span>vondeberi · 36 mg PACs</span></div>
-      <div class="box__f box__top"></div>
-    </div>
-    <div class="sachet" data-sachet><b>vondeberi</b><i></i><small>36 mg PACs</small></div>
+    <img src="assets/images/pack-box-1000.webp" srcset="assets/images/pack-box-560.webp 560w, assets/images/pack-box-1000.webp 1000w" sizes="(max-width: 900px) 48vw, 24vw" alt="Vondeberi box: 36 mg PACs, 14 sachets" loading="lazy" class="pack__box" data-box width="1000" height="1287">
+    <img src="assets/images/pack-sachet-900.webp" srcset="assets/images/pack-sachet-480.webp 480w, assets/images/pack-sachet-900.webp 900w" sizes="(max-width: 900px) 40vw, 20vw" alt="Vondeberi 3 g sachet" loading="lazy" class="pack__sachet" data-sachet width="900" height="1171">
   </div>
-  <span class="pack__note">Pack visual is illustrative</span>
 </div>
         <div class="disc" data-up><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-info"/></svg><span>Vondeberi is a nutraceutical (FSSAI) and is not a substitute for medical treatment. Use under medical supervision where applicable.</span></div>
       </div>
@@ -336,12 +324,13 @@
   <svg viewBox="70 10 360 370" aria-hidden="true">
     <defs>
       <clipPath id="gl-clip"><path d="M178 132H322L308 338Q306 350 294 350H206Q194 350 192 338Z"/></clipPath>
-      <linearGradient id="gl-foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0ecf2"/><stop offset=".45" stop-color="#c8c1cf"/><stop offset=".7" stop-color="#f4f1f6"/><stop offset="1" stop-color="#b8b0c0"/></linearGradient>
+      <clipPath id="gl-body"><path d="M0 0H56V9H80V104H0Z"/></clipPath>
+      <clipPath id="gl-corner"><path d="M56 0H80V9H56Z"/></clipPath>
     </defs>
     <g data-gl-ticks stroke="currentColor"></g>
     <g clip-path="url(#gl-clip)">
       <path data-gl-water fill="#d9c3e2" fill-opacity=".22" d="M170 190C200 184 230 196 250 190S300 184 330 190V360H170Z"/>
-      <path data-gl-tint fill="#f2b5c9" fill-opacity="0" d="M170 190C200 184 230 196 250 190S300 184 330 190V360H170Z"/>
+      <path data-gl-tint fill="#b01a56" fill-opacity="0" d="M170 190C200 184 230 196 250 190S300 184 330 190V360H170Z"/>
       <g data-gl-swirl fill="none" stroke="#f8eef3" stroke-opacity=".28" stroke-width="1.3"><ellipse cx="250" cy="250" rx="40" ry="7"/><ellipse cx="250" cy="282" rx="28" ry="5.5"/><ellipse cx="250" cy="312" rx="16" ry="4"/></g>
       <g data-gl-bubbles fill="#f8eef3" fill-opacity=".6"></g>
       <g data-gl-grains></g>
@@ -349,11 +338,8 @@
     <path d="M178 132H322L308 338Q306 350 294 350H206Q194 350 192 338Z" fill="none" stroke="#f8eef3" stroke-opacity=".7" stroke-width="2"/>
     <path d="M191 152 201 318" stroke="#fff" stroke-opacity=".18" stroke-width="4" stroke-linecap="round"/>
     <g data-gl-sachet>
-      <rect width="74" height="104" rx="3" fill="url(#gl-foil)"/>
-      <path d="M0 9H74M0 95H74" stroke="#381a33" stroke-opacity=".25" stroke-dasharray="2 2"/>
-      <rect data-gl-tear x="52" width="22" height="9" fill="url(#gl-foil)"/>
-      <text x="37" y="52" text-anchor="middle" font-family="Open Sans, sans-serif" font-weight="600" font-size="13" fill="#451f40" letter-spacing="-.6">vondeberi</text>
-      <text x="37" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.5" fill="#451f40" letter-spacing=".6">36 MG PACS</text>
+      <image href="assets/images/pack-sachet-480.webp" width="80" height="104" clip-path="url(#gl-body)"/>
+      <g data-gl-tear><image href="assets/images/pack-sachet-480.webp" width="80" height="104" clip-path="url(#gl-corner)"/></g>
     </g>
   </svg>
 </div></div></div>

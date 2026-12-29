@@ -104,6 +104,7 @@
       dots.forEach((d) => { s.ctx.fillStyle = d.c; s.ctx.beginPath(); s.ctx.arc(d.x, d.y, d.r, 0, 6.283); s.ctx.fill(); });
     };
     const build = (s) => {
+      if (!s.w || !s.h) return; // laid out later: the size observer calls again
       // read the numeral off a hidden canvas, one dot per grid cell it covers
       const o = document.createElement('canvas'), c = o.getContext('2d', { willReadFrequently: true });
       o.width = Math.ceil(s.w); o.height = Math.ceil(s.h);
@@ -230,28 +231,20 @@
 
   /* ---------- CHAPTER INDEX: a picture follows the cursor ---------- */
   function index() {
-    const list = $('[data-idx]');
-    if (!list || !fine || reduce) return;
-    const peek = document.createElement('div');
-    peek.className = 'peek duo';
-    document.body.appendChild(peek);
-    const x = gsap.quickTo(peek, 'x', { duration: .8, ease: 'power3' }), y = gsap.quickTo(peek, 'y', { duration: .8, ease: 'power3' }), rot = gsap.quickTo(peek, 'rotation', { duration: .8, ease: 'power3' });
-    let px = 0;
-    list.addEventListener('pointermove', (e) => {
-      x(Math.min(e.clientX + 40, innerWidth - peek.offsetWidth - 20)); y(e.clientY - peek.offsetHeight / 2);
-      rot(gsap.utils.clamp(-9, 9, (e.clientX - px) * .6)); px = e.clientX;
-    });
-    list.addEventListener('pointerleave', () => gsap.to(peek, { autoAlpha: 0, scale: .85, duration: .4 }));
-    $$('a', list).forEach((a) => {
-      const src = `assets/images/${a.dataset.imgSrc}-800.webp`;
-      a.addEventListener('pointerenter', () => {
-        const old = $$('img', peek), img = new Image();
-        img.src = src; img.alt = '';
-        peek.appendChild(img);
-        gsap.to(peek, { autoAlpha: 1, scale: 1, duration: .5 });
-        gsap.fromTo(img, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.2 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: .8, onComplete: () => old.forEach((o) => o.remove()) });
-      });
-    });
+    const list = $('[data-idx]'), card = $('[data-idx-card]');
+    if (!list || !card || !fine) return;
+    let now = 'berries-dark';
+    const show = (name) => {
+      if (name === now) return;
+      now = name;
+      const old = $$('img', card), img = new Image();
+      img.src = `assets/images/${name}-800.webp`; img.alt = '';
+      card.appendChild(img);
+      const clean = () => old.forEach((o) => o.remove());
+      if (reduce) { clean(); return; }
+      gsap.fromTo(img, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.15 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: .8, onComplete: clean });
+    };
+    $$('a', list).forEach((a) => ['pointerenter', 'focus'].forEach((ev) => a.addEventListener(ev, () => show(a.dataset.imgSrc))));
   }
 
   /* ---------- CLOSING CALL: berries drift away from the cursor ---------- */

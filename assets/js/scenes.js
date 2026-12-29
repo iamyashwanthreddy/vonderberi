@@ -70,24 +70,24 @@
     }
   };
 
-  /* ---------- pack: TiltedCard (React Bits) on a CSS 3D box ---------- */
+  /* ---------- pack: TiltedCard (React Bits) on the product photos ---------- */
   function pack() {
     $$('[data-pack]').forEach((el) => {
       const box = $('[data-box]', el), sachet = $('[data-sachet]', el);
       const st = { trigger: el, start: 'top 78%', once: true };
-      gsap.set(box, { rotationX: 6, rotationY: -24 });
-      gsap.from(box, { rotationY: -110, y: 90, opacity: 0, duration: 1.9, scrollTrigger: st });
-      gsap.from(sachet, { x: -120, rotation: -50, opacity: 0, duration: 1.7, delay: .25, scrollTrigger: st });
-      gsap.to($('.pack__float', el), { y: -12, duration: 3.2, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-      gsap.fromTo($('[data-shine]', el), { xPercent: -10 }, { xPercent: 240, duration: 2, ease: 'sine.inOut', repeat: -1, repeatDelay: 4 });
+      gsap.set([box, sachet], { transformPerspective: 1100 });
+      gsap.set(sachet, { rotation: -4 });
+      gsap.from(box, { y: 90, rotationY: -28, opacity: 0, duration: 1.6, scrollTrigger: st });
+      gsap.from(sachet, { x: 110, rotation: 14, opacity: 0, duration: 1.6, delay: .2, scrollTrigger: st });
       if (!VB.fine) return;
-      const ry = gsap.quickTo(box, 'rotationY', { duration: 1.1, ease: 'power3' }), rx = gsap.quickTo(box, 'rotationX', { duration: 1.1, ease: 'power3' });
-      const sx = gsap.quickTo(sachet, 'xPercent', { duration: 1.4, ease: 'power3' }), sy = gsap.quickTo(sachet, 'yPercent', { duration: 1.4, ease: 'power3' });
+      const to = (n, prop, d) => gsap.quickTo(n, prop, { duration: d, ease: 'power3' });
+      const by = to(box, 'rotationY', 1.1), bx = to(box, 'rotationX', 1.1), px = to(box, 'xPercent', 1.3);
+      const sy = to(sachet, 'rotationY', 1.1), sx = to(sachet, 'xPercent', 1.3), sv = to(sachet, 'yPercent', 1.3);
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
-        ry(-24 + nx * 44); rx(6 - ny * 22); sx(nx * -26); sy(ny * -20);
+        by(nx * 16); bx(ny * -9); px(nx * 4); sy(nx * 20); sx(nx * -9); sv(ny * -6);
       });
-      el.addEventListener('pointerleave', () => { ry(-24); rx(6); sx(0); sy(0); });
+      el.addEventListener('pointerleave', () => [by, bx, px, sy, sx, sv].forEach((f) => f(0)));
     });
   }
 
@@ -101,7 +101,7 @@
       gsap.set(sachet, { x: 325, y: 26, rotation: 16, transformOrigin: '50% 50%' });
       if (reduce) return;
       list && list.classList.add('is-timed');
-      const grains = Array.from({ length: 40 }, (_, i) => svg('circle', { r: R(1.2, 2.6), fill: i % 2 ? '#f2b5c9' : '#d9c3e2', opacity: 0 }, $('[data-gl-grains]', el)));
+      const grains = Array.from({ length: 40 }, (_, i) => svg('circle', { r: R(1.2, 2.6), fill: i % 2 ? '#d63a78' : '#b01a56', opacity: 0 }, $('[data-gl-grains]', el)));
       const bubbles = Array.from({ length: 14 }, () => svg('circle', { cx: R(202, 298), cy: 340, r: R(1.2, 3.4), opacity: 0 }, $('[data-gl-bubbles]', el)));
       const wave = ['M170 190C200 184 230 196 250 190S300 184 330 190V360H170Z', 'M170 190C200 196 230 184 250 190S300 196 330 190V360H170Z'];
       $$('[data-gl-water], [data-gl-tint]', el).forEach((w) => gsap.fromTo(w, { attr: { d: wave[0] } }, { attr: { d: wave[1] }, duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
@@ -114,7 +114,7 @@
         .to(sachet, { x: 226, y: 4, rotation: 156, duration: 1.4, ease: 'power2.inOut' })
         .addLabel('pour');
       grains.forEach((g) => tl.fromTo(g, { x: 256 + R(-6, 6), y: 112, opacity: 1 }, { x: 250 + R(-46, 46), y: R(205, 335), opacity: 0, duration: R(.9, 1.4), ease: 'power1.in' }, 'pour+=' + R(0, 1.2)));
-      tl.to(tint, { attr: { 'fill-opacity': .55 }, duration: 2 }, 'pour+=.5')
+      tl.to(tint, { attr: { 'fill-opacity': .8 }, duration: 2 }, 'pour+=.5')
         .to(ticks, { opacity: 1, duration: .1, stagger: 1.7 / 36, ease: 'none' }, 'pour+=.3')
         .to(sachet, { x: 325, y: 26, opacity: 0, duration: 1.1, ease: 'power2.inOut' }, 'pour+=1.5')
         .to($$('[data-gl-swirl] ellipse', el), { attr: { rx: (i) => [18, 12, 7][i] }, duration: .6, yoyo: true, repeat: 3, stagger: .12 }, 'pour+=1.7')
