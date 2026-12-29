@@ -157,23 +157,110 @@
     });
   }
 
-  /* ---------- 6: molecules link up across the page ---------- */
+  /* ---------- 6: the PACs leave the berry and link up, the sugar stays behind ---------- */
   function bond() {
-    const s = $('[data-bond] svg');
-    const src = document.getElementById('mol').innerHTML;
-    [0, 1, 2, 3].forEach((i) => {
-      const g = svg('g', { transform: `translate(${-190 + i * 330} ${-110 + (i % 2) * 24})` }, s);
-      g.style.color = i === 1 ? '#b3234c' : '#51244b';
-      g.innerHTML = src;
+    const root = $('[data-bond]'), labels = $$('[data-bond-l]', root);
+    // the same structure as the #mol drawing: rings and links as corner points
+    const chains = [
+      [[210, 200], [230, 165.4], [270, 165.4], [290, 200], [270, 234.6], [230, 234.6], [210, 200]],
+      [[290, 200], [310, 165.4], [350, 165.4], [370, 200], [350, 234.6], [310, 234.6], [290, 200]],
+      [[370, 200], [405, 180], [440, 200], [480, 200], [500, 234.6], [480, 269.2], [440, 269.2], [420, 234.6], [440, 200]],
+      [[250, 234.6], [240, 289.4]],
+      [[200, 324], [220, 289.4], [260, 289.4], [280, 324], [260, 358.6], [220, 358.6], [200, 324]],
+      [[280, 324], [300, 289.4], [340, 289.4], [360, 324], [340, 358.6], [300, 358.6], [280, 324]],
+      [[360, 324], [395, 304], [430, 324], [470, 324], [490, 358.6], [470, 393.2], [430, 393.2], [410, 358.6], [430, 324]],
+    ];
+    const tips = ['230,165.4', '480,200', '500,234.6', '220,358.6', '490,358.6', '470,393.2'], plain = ['250,234.6', '240,289.4'];
+    const nodes = new Map(), edges = [];
+    const node = (p) => { const k = p.join(); if (!nodes.has(k)) nodes.set(k, { mx: p[0] - 350, my: p[1] - 279.3, tip: tips.includes(k), plain: plain.includes(k), dx: 0, dy: 0, vx: 0, vy: 0, x: 0, y: 0 }); return nodes.get(k); };
+    chains.forEach((c) => c.slice(1).forEach((p, i) => edges.push({ a: node(c[i]), b: node(p) })));
+
+    // grains: a sunflower disc, PACs and sugar mixed evenly
+    const small = VB.compact.matches, perEdge = small ? 7 : 10, nPac = edges.length * perEdge, n = nPac + (small ? 330 : 620);
+    const order = gsap.utils.shuffle(Array.from({ length: n }, (_, i) => i));
+    const grains = order.map((slot, i) => {
+      const r = Math.sqrt((slot + .5) / n), t = slot * 2.39996, x = Math.cos(t) * r, y = Math.sin(t) * r;
+      if (i < nPac) { const e = Math.floor(i / perEdge); return { x, y, e: edges[e], f: (i % perEdge + .5) / perEdge, d: e / edges.length * .42 + R(0, .1), arc: R(-.5, .5), z: R(1.5, 2.3) }; }
+      // the sugar that sinks to the bottom of the berry
+      const y2 = y + (1 - y) * .42, x2 = x * Math.sqrt(1 - y2 * y2) / Math.sqrt(1.0001 - y * y);
+      return { x, y, x2, y2, z: R(1.1, 2.1), d: R(0, .25), lilac: i % 3 > 0 };
     });
+    const st = { p: reduce ? 1 : 0 }, m = { x: -999, y: -999 }, L = {};
+    const s = VB.canvas($('canvas', root), (q) => {
+      const tall = q.w < 660;
+      Object.assign(L, tall
+        ? { bx: q.w * .5, by: q.h * .185, br: q.h * .165, mx: q.w * .5, my: q.h * .69, k: Math.min(q.w * .94 / 300, q.h * .44 / 228) }
+        : { bx: q.w * .2, by: q.h * .46, br: Math.min(q.h * .4, q.w * .17), mx: q.w * .67, my: q.h * .46, k: Math.min(q.w * .56 / 300, q.h * .82 / 228) }, { tall });
+      if (reduce) queueMicrotask(() => frame(0, 1));
+    });
+    const io = gsap.parseEase('sine.inOut');
+
+    function frame(t, k) {
+      const { ctx, w, h } = s, p = st.p, u = clamp(.7, 1.3, L.k / 1.55);
+      ctx.clearRect(0, 0, w, h);
+      // corners sit on soft springs and lean away from the cursor
+      nodes.forEach((o) => {
+        const hx = L.mx + o.mx * L.k, hy = L.my + o.my * L.k + (reduce ? 0 : Math.sin(t * .7 + o.mx * .012) * 4 * u);
+        const ex = hx + o.dx - m.x, ey = hy + o.dy - m.y, l = Math.hypot(ex, ey) || 1, rad = 130;
+        if (l < rad) { const f = (1 - l / rad) * 1.7 * k; o.vx += ex / l * f; o.vy += ey / l * f; }
+        o.vx = (o.vx - o.dx * .045 * k) * Math.pow(.86, k); o.vy = (o.vy - o.dy * .045 * k) * Math.pow(.86, k);
+        o.dx += o.vx * k; o.dy += o.vy * k; o.x = hx + o.dx; o.y = hy + o.dy;
+      });
+      // the berry they start in
+      const left = clamp(0, 1, p * 1.6);
+      ctx.globalAlpha = 1; ctx.lineWidth = 1.4; ctx.strokeStyle = `rgba(81,36,75,${.62 - left * .3})`;
+      const g = ctx.createRadialGradient(L.bx - L.br * .35, L.by - L.br * .4, 0, L.bx, L.by, L.br * 1.1);
+      g.addColorStop(0, `rgba(214,64,104,${.16 * (1 - left)})`); g.addColorStop(1, `rgba(179,35,76,${.36 * (1 - left) + .04})`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(L.bx, L.by, L.br * 1.07, 0, 6.2832); ctx.fill(); ctx.stroke();
+      ctx.save(); ctx.translate(L.bx + L.br * .62, L.by - L.br * .87); ctx.rotate(.62); ctx.beginPath();
+      // the dried blossom end: three short petals
+      [-1, 0, 1].forEach((i) => { const c = i * L.br * .085, d = L.br * .055; ctx.moveTo(c - d, 0); ctx.quadraticCurveTo(c - d * .3 + i * d, -d * 1.6, c + i * d * 1.3, -d * 2.5); ctx.quadraticCurveTo(c + d * .9 + i * d * .5, -d * 1.2, c + d, 0); });
+      ctx.fillStyle = `rgba(110,24,52,${.75 - left * .4})`; ctx.fill(); ctx.restore();
+      // grains
+      const turn = reduce ? 0 : t * .05 * (1 - left), cs = Math.cos(turn), sn = Math.sin(turn);
+      edges.forEach((e) => { e.in = 0; });
+      grains.forEach((o) => {
+        const sx = L.bx + (o.x * cs - o.y * sn) * L.br, sy = L.by + (o.x * sn + o.y * cs) * L.br;
+        let x = sx, y = sy, al = 1;
+        if (o.e) {
+          const q = io(clamp(0, 1, (p - .06 - o.d) / .4)), tx = o.e.a.x + (o.e.b.x - o.e.a.x) * o.f, ty = o.e.a.y + (o.e.b.y - o.e.a.y) * o.f;
+          const bow = Math.sin(q * Math.PI) * o.arc * h * .34;
+          x = sx + (tx - sx) * q + (L.tall ? bow : 0); y = sy + (ty - sy) * q + (L.tall ? 0 : bow);
+          o.e.in += q > .985 ? 1 / perEdge : 0; al = 1 - clamp(0, 1, (q - .97) / .03) * .55;
+          ctx.fillStyle = '#b3234c';
+        } else {
+          const q = io(clamp(0, 1, (p - .35 - o.d) / .4));
+          x = sx + (L.bx + o.x2 * L.br - sx) * q; y = sy + (L.by + o.y2 * L.br - sy) * q; al = .85 - q * .25;
+          ctx.fillStyle = o.lilac ? '#b793ae' : '#8c5c84';
+        }
+        ctx.globalAlpha = al; ctx.beginPath(); ctx.arc(x, y, o.z * u * 1.3, 0, 6.2832); ctx.fill();
+      });
+      // links appear once their grains have arrived
+      ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = '#51244b'; ctx.lineWidth = 3.4 * u;
+      nodes.forEach((o) => { o.on = 0; });
+      edges.forEach((e) => {
+        e.o = reduce ? e.in : (e.o || 0) + (e.in - (e.o || 0)) * .12 * k;
+        e.a.on = Math.max(e.a.on, e.o); e.b.on = Math.max(e.b.on, e.o);
+        if (e.o < .01) return;
+        ctx.globalAlpha = e.o; ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); ctx.stroke();
+      });
+      const A = nodes.get('230,234.6'), B = nodes.get('220,289.4');
+      ctx.globalAlpha = Math.min(A.on, B.on); ctx.setLineDash([2 * u, 9 * u]); ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.bezierCurveTo(A.x - 25 * L.k, A.y + 25 * L.k, B.x - 15 * L.k, B.y - 10 * L.k, B.x, B.y); ctx.stroke(); ctx.setLineDash([]);
+      nodes.forEach((o) => {
+        if (o.plain || o.on < .02) return;
+        ctx.globalAlpha = 1; ctx.fillStyle = o.tip ? '#b3234c' : '#51244b';
+        ctx.beginPath(); ctx.arc(o.x, o.y, (o.tip ? 10 : 4.6) * u * o.on, 0, 6.2832); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      labels[0].style.opacity = clamp(0, 1, (p - .6) / .2); labels[1].style.opacity = clamp(0, 1, (p - .8) / .15);
+    }
     if (reduce) return;
-    const st = { trigger: s, start: 'top 85%', end: 'bottom 45%', scrub: .6 };
-    gsap.from($$('path:not([stroke-dasharray])', s), { drawSVG: '0%', stagger: .12, duration: .8, ease: 'none', scrollTrigger: st });
-    gsap.from($$('circle, path[stroke-dasharray]', s), { opacity: 0, stagger: .09, duration: .3, ease: 'none', scrollTrigger: st });
-    if (!fine) return;
-    const gs = $$('g[transform]', s).map((g) => gsap.quickTo(g.firstElementChild.parentElement, 'opacity', { duration: .5 }));
-    s.addEventListener('pointermove', (e) => { const r = s.getBoundingClientRect(), k = Math.floor(((e.clientX - r.left) / r.width) * 4); gs.forEach((q, i) => q(i === k ? 1 : .4)); });
-    s.addEventListener('pointerleave', () => gs.forEach((q) => q(1)));
+    gsap.to(st, { p: 1, ease: 'none', scrollTrigger: { trigger: root, start: 'top 72%', end: 'bottom 72%', scrub: .7 } });
+    if (fine) {
+      root.addEventListener('pointermove', (e) => { const r = root.getBoundingClientRect(); m.x = e.clientX - r.left; m.y = e.clientY - r.top; });
+      root.addEventListener('pointerleave', () => { m.x = m.y = -999; });
+    }
+    VB.whileVisible(root, frame);
   }
 
   /* ---------- 7: lay the coating, and nothing can hold on ---------- */

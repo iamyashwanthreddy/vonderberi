@@ -75,7 +75,15 @@ input[type="range"]::-moz-range-thumb { width: 1rem; height: 1rem; border-radius
 .bog:not(.is-live) .bog__p--img { aspect-ratio: 4 / 3; }
 
 /* 6: a chain of molecules */
-.bond svg { width: 100%; overflow: visible; }
+.bond { position: relative; }
+.bond canvas { display: block; width: 100%; height: clamp(22rem, 36vw, 37rem); }
+.bond__l { position: absolute; left: 20%; bottom: 0; transform: translateX(-50%); white-space: nowrap; font-size: .92rem; color: var(--fg-2); }
+.bond__l--pac { left: 67%; color: var(--accent); font-weight: 600; }
+@media (max-width: 700px) {
+  .bond canvas { height: 128vw; }
+  .bond__l { left: 50%; bottom: auto; top: 37.5%; }
+  .bond__l--pac { top: auto; bottom: 0; }
+}
 
 /* 7: lay the coating */
 .coat { position: relative; height: clamp(340px, 46vw, 640px); touch-action: pan-y; }
